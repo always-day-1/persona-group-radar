@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "group-radar",
   "name": "认知空间",
-  "version": "0.5.0-beta.1",
+  "version": "0.5.1-beta.1",
   "description": "把飞书群聊按话题整理好：速览最上面是重要的和正在热聊的，写明来自哪个群、是不是必看，下面按群列出其他话题；也可以点进单个群细看。闲聊自动折叠，关注的人单独高亮。每个群绑定一个持久的 AI 会话，由 Persona 自己的会话接口驱动；用哪个启动器和模型可以自己选，默认 Gemini 4 Neon；没有新内容时不调用模型。只读本机 larkx 消息库，不标已读，不发消息。",
   "publisher": "always-day-1",
   "homepage": "https://github.com/always-day-1/persona-group-radar",

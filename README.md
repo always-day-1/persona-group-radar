@@ -1,8 +1,23 @@
 # 认知空间（Group Radar）
 
-> **Beta 提示**：当前为 **Beta 版**（`0.5.0-beta.1`），交互细节、聚类质量与多端体验仍在持续打磨中。欢迎试用反馈，也欢迎直接提 Issue / PR 一起改进。
+> **Beta 提示**：当前为 **Beta 版**（`0.5.1-beta.1`），交互细节、聚类质量与多端体验仍在持续打磨中。欢迎试用反馈，也欢迎直接提 Issue / PR 一起改进。
 
-Persona 扩展与自定义插件市场仓库：把飞书群聊按话题整理好，只把真正有新信息的推到眼前，帮你「亲自水群，亲自回复」。
+Persona 扩展与已签名自定义插件市场仓库：把飞书群聊按话题整理好，只把真正有新信息的推到眼前，帮你「亲自水群，亲自回复」。
+
+## 市场签名公钥（Ed25519）
+
+本市场已启用 Persona 原生 **Ed25519 信封签名**（`persona-extensions.json`）：
+
+- **签名公钥（Signing key）**：
+  ```text
+  ed25519:peJu6+XGofMMPkvuOJb9WpNPgT1NWiERdkvk0pzzDVs=
+  ```
+- **Key ID**：`5a1e5fc7e781b62f`
+
+> **验签说明**
+> - **不填公钥也能正常安装与升级**：Persona 会按普通未签名市场解析，页面保留第三方未验签的橙标提示。
+> - **填了公钥可自动验签、去橙标防篡改**：Persona 每次拉取市场索引与升级都会自动验证 Ed25519 信封签名与压缩包 SHA-256，防止仓库或镜像被篡改，并显示为「第三方签名 · `always-day-1`」。
+> - 第三方市场签名仅证明发布者身份、防篡改，不会跳过默认沙箱，安装后仍需仅关闭 `group-radar` 单个扩展的沙箱以只读访问本机 `larkx.db`。
 
 ## 功能简介
 
@@ -15,7 +30,7 @@ Persona 扩展与自定义插件市场仓库：把飞书群聊按话题整理好
 
 ## 安装与启用（Persona 扩展市场）
 
-本仓库直接作为 Persona 扩展市场发布（含根目录 `persona-extensions.json` 与不可变归档 `packages/group-radar/<version>/`），公开可访问、无需额外 Token。
+本仓库直接作为 Persona 扩展市场发布（含根目录已签名 `persona-extensions.json` 与不可变归档 `packages/group-radar/<version>/`），公开可访问、无需额外 Token。
 
 ### 前置条件
 
@@ -29,17 +44,25 @@ Persona 扩展与自定义插件市场仓库：把飞书群聊按话题整理好
    ```text
    github:always-day-1/persona-group-radar
    ```
-2. 在市场中找到 **认知空间（`group-radar`）** 并安装。
-3. **关闭本扩展的沙箱**：在 **设置 › 扩展 › 认知空间** 中关闭沙箱开关（仅关闭 `group-radar` 单个扩展，使其能以只读方式读取本机 `larkx.db`）。
-4. 在 **设置 › 集成 › 认知空间** 中按需选择启动器、模型、思考强度与运行电脑（留空默认使用 Antigravity 的 Gemini 4 Neon）。
+2. 在 **Signing keys（签名公钥）** 栏填入下方公钥（推荐填入以开启自动验签、去橙标防篡改；不填也能正常装）：
+   ```text
+   ed25519:peJu6+XGofMMPkvuOJb9WpNPgT1NWiERdkvk0pzzDVs=
+   ```
+3. 在市场中找到 **认知空间（`group-radar`）** 并安装（若此前已从本地目录装过旧版，可直接原地升级换绑，保留既有群配置与数据）。
+4. **关闭本扩展的沙箱**：在 **设置 › 扩展 › 认知空间** 中关闭沙箱开关（仅关闭 `group-radar` 单个扩展，使其能以只读方式读取本机 `larkx.db`）。
+5. 在 **设置 › 集成 › 认知空间** 中按需选择启动器、模型、思考强度与运行电脑（留空默认使用 Antigravity 的 Gemini 4 Neon）。
 
 ### 方式二：在 Hub 宿主机命令行安装
 
 ```bash
-# 1. 注册公开扩展市场（免 Token）
-personad extension market add github:always-day-1/persona-group-radar
+# 1. 注册公开扩展市场并配置签名公钥（推荐，免 Token；不带 --key 也能正常安装）
+personad extension market add github:always-day-1/persona-group-radar \
+  --key=ed25519:peJu6+XGofMMPkvuOJb9WpNPgT1NWiERdkvk0pzzDVs=
 
-# 2. 查看市场 ID 并安装认知空间
+# （如果此前已添加过该市场且未配公钥，可单独补配）
+# personad extension market key add <market-id> ed25519:peJu6+XGofMMPkvuOJb9WpNPgT1NWiERdkvk0pzzDVs=
+
+# 2. 查看市场 ID 并安装认知空间（已装过旧版时执行 upgrade 即可平滑换绑）
 personad extension search group-radar
 personad extension install market:<market-id>/group-radar
 
@@ -47,7 +70,7 @@ personad extension install market:<market-id>/group-radar
 personad extension sandbox group-radar off
 ```
 
-> 后续发布新版本后，Persona 扩展市场可直接检测并平滑升级（支持 `0.5.0-beta.1` → `0.5.0-beta.2` → `0.5.0` 等语义化版本递增）。
+> 后续发布新版本后，Persona 扩展市场可直接检测、自动验签并平滑升级（支持 `0.5.0-beta.1` → `0.5.1-beta.1` → `0.5.1` 等语义化版本递增）。
 
 ## 权限、安全与合规说明
 
@@ -67,10 +90,10 @@ python3 scripts/build.py
 # 运行全量自动化单测（不联网、不调用模型）
 python3 -m unittest discover -s tests
 
-# 运行强脱敏扫描、索引与归档一致性检查及单测
+# 运行强脱敏扫描、信封验签、索引与归档一致性检查及单测
 python3 scripts/release.py --check-only
 
-# 仅执行仓库与归档双脱敏扫描
+# 仅执行仓库与归档双脱敏扫描及信封/公钥校验
 python3 scripts/release.py --scan-only
 
 # 使用虚构样本进行端到端联调与本地页面预览（数据写入临时目录）
@@ -78,7 +101,7 @@ python3 e2e/run.py /tmp/radar-e2e
 python3 e2e/preview.py /tmp/radar-e2e
 ```
 
-欢迎一起参与改进！协作规范与发版流程请查看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎一起参与改进！协作规范、社区 PR 流程与维护者签名发版说明请查看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## License
 

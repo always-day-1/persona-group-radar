@@ -12,7 +12,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = "group-radar"
 WEB = ROOT / "web" / "privileged" / PAGE
-VERSION = "0.5.0-beta.1"
+VERSION = "0.5.1-beta.1"
 PUBLISHER = "always-day-1"
 HOMEPAGE = "https://github.com/always-day-1/persona-group-radar"
 SOURCE_ONLY_MANIFEST_FIELDS = ("tags", "icon")
