@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+# Persona 启动这个程序，并在 stdin/stdout 上按扩展协议通信。只依赖 Python 标准库。
+import os
+import sys
+
+sys.dont_write_bytecode = True  # 安装目录是只读的
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+
+from group_radar.main import main  # noqa: E402
+
+main()

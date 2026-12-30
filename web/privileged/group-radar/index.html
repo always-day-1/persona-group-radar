@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>认知空间</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg id="ns" hidden aria-hidden="true"></svg>
+  <div id="app" class="app" data-tab="home" data-screen="list">
+    <header id="bar" class="bar"></header>
+    <div class="body">
+      <nav id="groups" class="groups" aria-label="群列表"></nav>
+      <main id="board" class="board"></main>
+    </div>
+  </div>
+  <dialog id="settings" class="settings" aria-label="设置"></dialog>
+  <div id="notice" class="notice" popover="manual" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

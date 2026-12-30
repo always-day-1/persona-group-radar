@@ -1,0 +1,219 @@
+{
+  "market_version": 1,
+  "name": "认知空间（Group Radar）",
+  "description": "Persona 飞书群聊话题整理扩展市场（Beta）",
+  "homepage": "https://github.com/always-day-1/persona-group-radar",
+  "extensions": [
+    {
+      "manifest": {
+        "manifest_version": 1,
+        "id": "group-radar",
+        "name": "认知空间",
+        "version": "0.5.0-beta.1",
+        "description": "把飞书群聊按话题整理好：速览最上面是重要的和正在热聊的，写明来自哪个群、是不是必看，下面按群列出其他话题；也可以点进单个群细看。闲聊自动折叠，关注的人单独高亮。每个群绑定一个持久的 AI 会话，由 Persona 自己的会话接口驱动；用哪个启动器和模型可以自己选，默认 Gemini 4 Neon；没有新内容时不调用模型。只读本机 larkx 消息库，不标已读，不发消息。",
+        "publisher": "always-day-1",
+        "homepage": "https://github.com/always-day-1/persona-group-radar",
+        "engines": {
+          "persona": ">=202612150000",
+          "extension_protocol": 1
+        },
+        "activation_events": [
+          "on_startup"
+        ],
+        "runtime": {
+          "command": "bin/group-radar"
+        },
+        "permissions": {
+          "hub": [
+            "agents.read",
+            "agents.control",
+            "machines.read"
+          ]
+        },
+        "configuration": {
+          "type": "object",
+          "properties": {
+            "launcher": {
+              "type": "string",
+              "title": "谁来处理",
+              "format": "launcher",
+              "maxLength": 64,
+              "description": "整理群消息用它。不选就用 Antigravity 的 Gemini 4 Neon，走官方 ACP。⚠️ 换成别的启动器，群消息可能经过中转或 API，要先到认知空间的 设置 › 运行 里确认一次才会开始用。⚠️ 刷新过快或并发过高，可能导致账号被风控甚至封号，建议间隔保持 5 分钟以上。"
+            },
+            "model": {
+              "type": "string",
+              "title": "模型",
+              "format": "model",
+              "x-launcher-field": "launcher",
+              "x-machine-field": "machine",
+              "maxLength": 128,
+              "description": "留空就用启动器的默认模型。换了以后，各群下次有新消息时换用新会话，已有话题会带过去。"
+            },
+            "effort": {
+              "type": "string",
+              "title": "思考强度",
+              "format": "effort",
+              "x-model-field": "model",
+              "maxLength": 32,
+              "description": "留空就用模型的默认强度。"
+            },
+            "machine": {
+              "type": "string",
+              "title": "运行会话的电脑",
+              "format": "machine",
+              "maxLength": 128,
+              "description": "留空就是装这个插件的电脑。"
+            },
+            "larkx_db": {
+              "type": "string",
+              "title": "larkx 消息库位置",
+              "default": "~/.persona/extensions/data/larkx/larkx.db",
+              "description": "只读打开。群、标签、提示词这些都在认知空间页面里改。"
+            }
+          }
+        },
+        "contributes": {
+          "ui": [
+            {
+              "id": "group-radar",
+              "title": "认知空间",
+              "placement": "nav_page",
+              "icon": "chat",
+              "fallback_ui": "group-radar-lite",
+              "web_bundle": {
+                "tier": "privileged",
+                "entry": "index.html",
+                "allowed_queries": [
+                  "digest",
+                  "group",
+                  "machines",
+                  "messages",
+                  "overview",
+                  "search_chats",
+                  "search_people",
+                  "settings",
+                  "topics"
+                ],
+                "allowed_actions": [
+                  "add_group",
+                  "bind_session",
+                  "confirm_route",
+                  "delete_tag",
+                  "mark_seen",
+                  "move_tag",
+                  "refresh",
+                  "remove_group",
+                  "reset_prompt",
+                  "reset_session",
+                  "save_group",
+                  "save_prompt",
+                  "save_settings",
+                  "save_tag",
+                  "save_watch",
+                  "toggle_group"
+                ],
+                "action_metadata": {
+                  "remove_group": {
+                    "confirm": true,
+                    "destructive": true
+                  },
+                  "delete_tag": {
+                    "confirm": true,
+                    "destructive": true
+                  },
+                  "reset_session": {
+                    "confirm": true
+                  },
+                  "reset_prompt": {
+                    "confirm": true
+                  },
+                  "confirm_route": {
+                    "confirm": true
+                  }
+                },
+                "files": [
+                  {
+                    "path": "app.js",
+                    "sha256": "b999aa514632e36116ea33e8776b0cdcd19cf6f21c9b1bd581f969fa4bb6f865",
+                    "bytes": 22006
+                  },
+                  {
+                    "path": "cards.js",
+                    "sha256": "69b58a247934f8ac12438fd96248542e2f7e637f60733c0633ea78db20a4eb8d",
+                    "bytes": 6587
+                  },
+                  {
+                    "path": "index.html",
+                    "sha256": "7823bcad75f0efc67131b9bb4b1f93c9776e41a9c34ed9a9170a2e00da7306bc",
+                    "bytes": 786
+                  },
+                  {
+                    "path": "lib.js",
+                    "sha256": "e73bf4601ac3cc0c1c290e4f454427b8d647693c1d442f5aa030310e863d4b50",
+                    "bytes": 5591
+                  },
+                  {
+                    "path": "prompts.js",
+                    "sha256": "ad35da23b0aa6b08f5086a27331a5c5a0fe7b1a83b9bad738b3cb74c02337166",
+                    "bytes": 3520
+                  },
+                  {
+                    "path": "settings.js",
+                    "sha256": "62b32b0db395dfeb3c55c0e0a1e09804944a48461df9d8596262540cf4d6d4f7",
+                    "bytes": 18218
+                  },
+                  {
+                    "path": "styles.css",
+                    "sha256": "c5dc344a3a277bd1d023e2c4a05ca585eb44185b1cc19a45275f3d6c3b499d4f",
+                    "bytes": 33379
+                  }
+                ]
+              }
+            },
+            {
+              "id": "group-radar-lite",
+              "title": "认知空间 · 亲自水群，亲自回复",
+              "placement": "extension_page",
+              "clients": [
+                "ios",
+                "mac",
+                "android"
+              ]
+            },
+            {
+              "id": "group-radar-panel",
+              "title": "认知空间",
+              "placement": "side_panel"
+            },
+            {
+              "id": "group-radar-card",
+              "title": "认知空间 · 亲自水群，亲自回复",
+              "placement": "overview_card",
+              "opens": "group-radar"
+            }
+          ],
+          "events": [
+            {
+              "id": "sessions",
+              "subscribe": [
+                "agent.changed"
+              ]
+            }
+          ]
+        }
+      },
+      "tags": [
+        "飞书",
+        "群聊",
+        "话题总结"
+      ],
+      "packages": [
+        {
+          "url": "packages/group-radar/0.5.0-beta.1/group-radar-0.5.0-beta.1.tar.gz",
+          "sha256": "b1b4a9f227d89325e9a7650f5a2bb1d728f38d24c58717ed5cd92d66b92cce55",
+          "size": 74691
+        }
+      ]
+    }
+  ]
+}
